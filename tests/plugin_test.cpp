@@ -223,6 +223,19 @@ int main (int argc, char** argv)
             run (lm, fs, -60.0, 20.0);                    // 27 dB lower: under the relative gate
             check (std::abs (lm.getIntegrated() + 33.0f) < 0.2f, "relative gate: " + juce::String (lm.getIntegrated(), 2));
         }
+        {   // short-term: 3 s window. Steady: same as momentary. 1 s at -20 then 2 s of silence: -20 - 10 log10(3)
+            ec::LoudnessMeter st;
+            st.prepare (44100.0);
+            run (st, 44100.0, -20.0, 2.0);
+            const bool none = st.getShortTerm() <= ec::LoudnessMeter::noValue;    // not before 3 s
+            run (st, 44100.0, -20.0, 4.0);
+            const float steady = st.getShortTerm();
+            run (st, 44100.0, -200.0, 2.0);
+            const float tail = st.getShortTerm();
+            check (none && std::abs (steady + 20.0f) < 0.1f && std::abs (tail - (-20.0f - 4.771f)) < 0.15f,
+                   "short-term: none before 3 s, steady " + juce::String (steady, 2) + ", 1 s of 3 " + juce::String (tail, 2)
+                   + " LUFS (expected -24.77)");
+        }
         ec::LoudnessMeter lm;
         lm.prepare (44100.0);
         check (lm.getIntegrated() <= ec::LoudnessMeter::noValue, "loudness: no value before 400 ms");

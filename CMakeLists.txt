@@ -8,7 +8,7 @@ if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version")
 endif()
 
-project(EveryClipper VERSION 1.0.0 LANGUAGES C CXX)
+project(EveryClipper VERSION 1.0.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -88,6 +88,8 @@ if(APPLE)
                 COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_BUNDLE_CONTENT_DIR:EveryClipper_${fmt}>/Resources"
                 COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/docs/manual/Every Clipper Manual.pdf"
                         "$<TARGET_BUNDLE_CONTENT_DIR:EveryClipper_${fmt}>/Resources/"
+                # readable by everyone: the installer copies it as root (a 600 file could not be opened)
+                COMMAND chmod 644 "$<TARGET_BUNDLE_CONTENT_DIR:EveryClipper_${fmt}>/Resources/Every Clipper Manual.pdf"
                 VERBATIM)
         endif()
     endforeach()

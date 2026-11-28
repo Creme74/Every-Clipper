@@ -61,10 +61,12 @@ public:
     float fetchOutPeak() { return engine.fetchOutPeak(); }
     float fetchClipDb()  { return engine.fetchClipDb(); }
 
-    // Loudness (BS.1770 / EBU R128), LUFS; ec::LoudnessMeter::noValue before the first 400 ms. Post (the
+    // Loudness (BS.1770 / EBU R128), LUFS; ec::LoudnessMeter::noValue before the first 400 ms (3 s for
+    // short-term). Post (the
     // normal output) or Pre (the clipper's output normalised to 0 dBFS sample peak), never the Delta signal. Integrated restarts on
     // resetLoudness(), when the host starts playing and when the source changes.
     float getMomentaryLufs() const  { return engine.getMomentaryLufs(); }
+    float getShortTermLufs() const  { return engine.getShortTermLufs(); }
     float getIntegratedLufs() const { return engine.getIntegratedLufs(); }
     void resetLoudness() { engine.resetLoudness(); }
 

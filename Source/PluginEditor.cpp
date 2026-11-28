@@ -18,7 +18,7 @@ namespace
     const juce::Point<float> deltaCentre { 653.0f, 27.0f }, unityCentre { 305.0f, 155.0f }, matchCentre { 653.0f, 155.0f };
     const juce::Rectangle<float> vuRect { 26, 52, 554, 66 }, modeRect { 640, 54, 114, 26 }, modeBRect { 640, 90, 114, 26 },
                                  screenRect { 40, 157, 132, 112 };
-    const juce::Rectangle<float> clipRect { 684, 144, 70, 22 }, intRect { 684, 173, 70, 22 }, momRect { 684, 202, 70, 22 },
+    const juce::Rectangle<float> clipRect { 684, 144, 70, 22 }, intRect { 684, 173, 70, 22 }, shortRect { 684, 202, 70, 22 },
                                  truePeakRect { 684, 231, 70, 22 };
     constexpr float titleX = 26.0f;
     constexpr float namesRight = 632.0f;          // MODE, MODE B, DELTA, MATCH: right edges line up
@@ -481,7 +481,13 @@ void Readout::paint (juce::Graphics& g)
     drawGlass (g, r);
     if (! active) g.beginTransparencyLayer (0.3f);        // switched off
     g.setColour (col::phosphorDim);
-    g.setFont (a.label (6.0f, 0.4f));
+    const auto unitArea = r.withTrimmedRight (3.0f).removeFromRight (unit.length() > 2 ? 15.0f : 9.0f);
+    // a long legend (SHRT) gets smaller so the widest value ("-99.9") never touches it
+    const float room = unitArea.getX() - 1.5f - juce::GlyphArrangement::getStringWidth (a.screen (9.5f), "-99.9") - 5.0f - 2.0f;
+    auto legendFont = a.label (6.0f, 0.4f);
+    for (float sz = 6.0f, tr = 0.4f; sz >= 4.0f && juce::GlyphArrangement::getStringWidth (legendFont, legend) > room; sz -= 0.25f, tr = 0.0f)
+        legendFont = a.label (sz, tr);
+    g.setFont (legendFont);
     if (tag.isEmpty())
         g.drawText (legend, r.withTrimmedLeft (5.0f), juce::Justification::centredLeft, false);
     else                                                   // two lines: legend, then the tag (e.g. PRE)
@@ -491,7 +497,6 @@ void Readout::paint (juce::Graphics& g)
         g.setFont (a.label (5.0f, 0.4f));
         g.drawText (tag, l.withTrimmedTop (r.getHeight() * 0.5f - 0.5f).translated (0.0f, -1.5f), juce::Justification::centredLeft, false);
     }
-    const auto unitArea = r.withTrimmedRight (3.0f).removeFromRight (unit.length() > 2 ? 15.0f : 9.0f);
     g.setFont (a.label (5.5f, 0.2f));
     g.drawText (unit, unitArea.translated (0.0f, 1.0f), juce::Justification::centredLeft, false);
     drawGlowText (g, value, r.withRight (unitArea.getX() - 1.5f), juce::Justification::centredRight, a.screen (9.5f), col::screenText);
@@ -787,9 +792,9 @@ EveryClipperEditor::EveryClipperEditor (EveryClipperProcessor& p)
     intReadout.setBounds (intRect.toNearestInt());
     intReadout.setTooltip ("Integrated loudness (EBU R128) of the output, or Pre (menu > Loudness). Click to restart; restarts when playback starts");
     intReadout.onClick = [this] { proc.resetLoudness(); };
-    momReadout.setBounds (momRect.toNearestInt());
-    momReadout.setTooltip ("Momentary loudness (400 ms) of the output, or Pre (menu > Loudness)");
-    for (auto* r : { &clipReadout, &intReadout, &momReadout }) content.addAndMakeVisible (*r);
+    shortReadout.setBounds (shortRect.toNearestInt());
+    shortReadout.setTooltip ("Short-term loudness (3 s window, EBU R128) of the output, or Pre (menu > Loudness)");
+    for (auto* r : { &clipReadout, &intReadout, &shortReadout }) content.addAndMakeVisible (*r);
     clipReadout.setValue ("0.0");
 
     about.setBounds (0, 0, designW, designH);
@@ -992,9 +997,9 @@ void EveryClipperEditor::timerCallback()
     // loudness: always measuring; Pre (after Mix, unity gain) is marked in the legends
     const bool pre = proc.apvts.getRawParameterValue (ecid::loudnessPre)->load() > 0.5f;
     intReadout.setTag (pre ? "PRE" : "");
-    momReadout.setTag (pre ? "PRE" : "");
+    shortReadout.setTag (pre ? "PRE" : "");
     intReadout.setValue (lufsText (proc.getIntegratedLufs()));
-    momReadout.setValue (lufsText (proc.getMomentaryLufs()));
+    shortReadout.setValue (lufsText (proc.getShortTermLufs()));
 
     const int n = proc.readRoll (rollScratch.data(), (int) rollScratch.size());
     display.pushRoll (rollScratch.data(), n);

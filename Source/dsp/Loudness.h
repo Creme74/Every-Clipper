@@ -95,6 +95,7 @@ public:
     }
 
     float getMomentary() const { return momentary.load(); }
+    float getShortTerm() const { return shortTerm.load(); }          // 3 s window, noValue for the first 3 s
     float getIntegrated() const { return integrated.load(); }
 
     static double toLufs (double meanSquare) { return -0.691 + 10.0 * std::log10 (std::max (meanSquare, 1e-20)); }
@@ -108,17 +109,28 @@ private:
         for (auto& k : kw) k.reset();
         subSum = 0.0; subPos = 0; filled = 0; ring.fill (0.0); ringPos = 0;
         hCount.fill (0); hSum.fill (0.0);
-        momentary = noValue; integrated = noValue;
+        momentary = noValue; shortTerm = noValue; integrated = noValue;
     }
 
     void endSubBlock()
     {
+        // 100 ms sub-blocks; momentary = mean of the last 4 (400 ms), short-term = of the last 30 (3 s),
+        // both ungated and updated every 100 ms (EBU R128 / Tech 3341)
         ring[(size_t) ringPos] = subSum / subLen;                 // mean square of this 100 ms
-        ringPos = (ringPos + 1) % 4;
+        ringPos = (ringPos + 1) % ringLen;
         subSum = 0.0; subPos = 0;
-        if (filled < 4) { ++filled; if (filled < 4) return; }    // the first 400 ms block
+        if (filled < ringLen) ++filled;
+        if (filled >= ringLen)
+        {
+            double s3 = 0.0;
+            for (double r : ring) s3 += r;
+            shortTerm = (float) toLufs (s3 / ringLen);
+        }
+        if (filled < 4) return;                                   // the first 400 ms block
 
-        const double block = 0.25 * (ring[0] + ring[1] + ring[2] + ring[3]);   // last 400 ms
+        double block = 0.0;                                       // last 400 ms
+        for (int k = 1; k <= 4; ++k) block += ring[(size_t) ((ringPos - k + ringLen) % ringLen)];
+        block *= 0.25;
         const double l = toLufs (block);
         momentary = (float) l;
         if (l > absGate)
@@ -146,11 +158,12 @@ private:
     KWeightingBS1770 kw[2];
     int subLen = 4410, subPos = 0, filled = 0, ringPos = 0;
     double subSum = 0.0;
-    std::array<double, 4> ring {};
+    static constexpr int ringLen = 30;                        // 3 s of 100 ms sub-blocks
+    std::array<double, ringLen> ring {};
     std::array<long long, numBins> hCount {};
     std::array<double, numBins> hSum {};
     std::atomic<bool> resetRequest { false };
-    std::atomic<float> momentary { noValue }, integrated { noValue };
+    std::atomic<float> momentary { noValue }, shortTerm { noValue }, integrated { noValue };
 };
 
 } // namespace ec

@@ -110,6 +110,10 @@ cp "$JUCE_SRC/modules/juce_gui_extra/native/typescript/webview-interop/LICENSE-A
 cp "$JUCE_SRC/modules/juce_audio_plugin_client/AU/AudioUnitSDK/LICENSE.txt" "$L/AudioUnitSDK (Apache-2.0).txt"
 cp "$JUCE_SRC/modules/juce_audio_processors_headless/format_types/VST3_SDK/LICENSE.txt" "$L/VST3 SDK (MIT).txt"
 find "$R" -name .DS_Store -delete
+# Everything installed must be readable by every user (installed as root: a file that is 600 in this folder,
+# like the manual was in 1.0, could not be opened by Preview).
+chmod -R u+rwX,go+rX-w "$R"
+[[ -z "$(find "$R" -type f ! -perm -o+r -print -quit)" ]] || die "Some installer files are not readable by all users."
 xattr -cr "$R" 2>/dev/null || true
 
 say "Signing"

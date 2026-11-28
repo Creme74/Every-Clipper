@@ -202,6 +202,20 @@
 - Shown: amber dot on the menu button, a "Download" item at the top of the menu, an amber line in About.
 - Release rule: every GitHub release must carry Every-Clipper-X.Y.pkg, or the link falls back to the page.
 
+## 2026-11-28: 1.0.1, manual not readable after installing 1.0
+
+- The .pkg of 1.0 installed the manual (and the licence texts) as root with mode 600: Preview could not open it
+  from the menu ("you don't have permission"). The files in this folder are 600; CMake's copy and pkgbuild kept
+  that. Fix: CMake post-build chmod 644 on the manual in the bundles; package.sh makes everything it installs
+  readable by all (chmod -R go+rX) and refuses to build if a file is not. Version 1.0.1.
+
+## 2026-11-28: SHORT (short-term) replaces MOM (momentary)
+
+- User: the third readout shows the short-term loudness (EBU R128: 3 s window, ungated, every 100 ms) instead
+  of the momentary (400 ms). The meter keeps 30 sub-blocks of 100 ms; momentary still feeds the integrated
+  gating. Same Pre / Post rule. Legend "SHRT" (user), made smaller when needed so "-99.9" never touches it.
+  Test: steady -20 -> -20.0; 1 s of -20 in the 3 s window -> -24.77.
+
 ## Pending
 
 - **auval fails** (build_mac.sh): "Parameter values are different since last set". 2026-11-27: Mode declared

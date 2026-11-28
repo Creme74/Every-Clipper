@@ -336,7 +336,7 @@ private:
     ecui::ModeScreen modeScreen, modeBScreen;
     ecui::Display display;
     ecui::Knob drive, character, mix, output;
-    ecui::Readout clipReadout { "CLIP", "dB" }, intReadout { "INT", "LUFS" }, momReadout { "MOM", "LUFS" };
+    ecui::Readout clipReadout { "CLIP", "dB" }, intReadout { "INT", "LUFS" }, shortReadout { "SHRT", "LUFS" };
     ecui::AboutOverlay about;
     juce::SharedResourcePointer<ec::UpdateChecker> updates;     // shared by all the plugin's windows
     ecui::CornerResizer corner;

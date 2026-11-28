@@ -42,7 +42,7 @@
 <body>
 
 <h1>EVERY CLIPPER</h1>
-<div class="brand">ANOTR FUCKN PLUGN · USER MANUAL · VERSION 1.0</div>
+<div class="brand">ANOTR FUCKN PLUGN · USER MANUAL · VERSION 1.0.1</div>
 
 <p class="lead">One clipper, nine ways to clip. Every mode sits behind the same Drive knob and the same 0 dBFS ceiling,
 so you can switch between them and compare what each one does to your sound, not how loud it is.</p>
@@ -81,7 +81,7 @@ so you can switch between them and compare what each one does to your sound, not
   <li><b>Unity</b> (auto gain): divides the output by Drive, to compare clipping at equal level.</li>
   <li><b>Match</b>: sets Output so the output is as loud as the input.</li>
   <li><b>Padlocks</b>: a locked control keeps its value when you change mode.</li>
-  <li><b>Readouts</b>: CLIP, INT and MOM (see Meters).</li>
+  <li><b>Readouts</b>: CLIP, INT and SHRT (see Meters).</li>
   <li><b>TRUE PEAK</b>: final stage: the output never goes over 0 dBTP.</li>
 </ol>
 
@@ -126,10 +126,10 @@ in that mode. Lock a control (its padlock) to keep it as it is across modes.</b>
   <li><b>VU</b>: input level × Drive, per channel, 1 dB per LED. The last LED (red) is 0 dBFS.</li>
   <li><b>CLIP</b>: the most clipping since the last reset, in dB. Click to reset.</li>
   <li><b>INT</b>: integrated loudness (EBU R128, LUFS). Restarts when playback starts; click to restart.</li>
-  <li><b>MOM</b>: momentary loudness (400 ms).</li>
-  <li>INT and MOM measure all the time, at one of two points (menu › Loudness):
+  <li><b>SHRT</b>: short-term loudness (EBU R128: the last 3 seconds, updated 10 times a second).</li>
+  <li>INT and SHRT measure all the time, at one of two points (menu › Loudness):
     <b>Post</b> (default) is the output, at the very end of the chain; <b>Pre</b> is the clipper's output
-    (before Mix), as if normalised to 0 dBFS. In Pre, "PRE" shows under INT and MOM.</li>
+    (before Mix), as if normalised to 0 dBFS. In Pre, "PRE" shows under INT and SHRT.</li>
 </ul>
 
 <h2>Menu</h2>
@@ -138,7 +138,7 @@ in that mode. Lock a control (its padlock) to keep it as it is across modes.</b>
       Converter and Hard K always run at 8x or more.</li>
   <li><b>Stereo link</b>: 0 % (default): each channel is clipped on its own. 100 %: the louder channel sets the gain
       of both, which keeps the stereo image steady.</li>
-  <li><b>Loudness</b>: Post (the output) or Pre (the clipper's output, normalised): what INT and MOM measure. See Meters.</li>
+  <li><b>Loudness</b>: Post (the output) or Pre (the clipper's output, normalised): what INT and SHRT measure. See Meters.</li>
   <li><b>Check for updates automatically</b> (on by default): once a day, the plugin looks for a newer version.
       When there is one, an amber dot shows on the menu; the menu and About then offer to download the installer.</li>
   <li><b>User Manual</b> opens this document; <b>About</b> shows the version.</li>

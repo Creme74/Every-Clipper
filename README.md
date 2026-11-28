@@ -2,6 +2,8 @@
 
 **Anotr Fuckn Plugn** · Audio Unit + VST3 · macOS · free software (GPL-3.0)
 
+![Every Clipper](docs/manual/panel.jpg)
+
 One clipper, every known clipping mode: classic curves, analog-style clippers, mastering clippers
 and a few unusual ones, all behind the same Drive control (ceiling fixed at 0 dBFS) so they can be compared fairly.
 
@@ -77,8 +79,8 @@ invisible: the cursor changes over the corner.
   default on a first visit); a locked one keeps its value. Locks are saved with the project; the per-mode
   memory is not.
 - **Readouts**: CLIP = most clipping since the last reset (dB, click to reset); INT = integrated loudness of the
-  output (EBU R128, LUFS; click to restart, restarts by itself when playback starts); MOM = momentary loudness
-  (400 ms). INT and MOM always measure, Unity on or off: Post (default) = the normal output at the very end;
+  output (EBU R128, LUFS; click to restart, restarts by itself when playback starts); SHRT = short-term loudness
+  (EBU R128: 3 s window, updated every 100 ms, "--.-" for the first 3 s). INT and SHRT always measure, Unity on or off: Post (default) = the normal output at the very end;
   Pre (menu > Loudness, "PRE" under the legends) = the clipper's output (before Mix) as if normalised to
   0 dBFS sample peak: its loudness minus its highest sample peak since the last reset, i.e. what an export,
   normalised, then measured, would read. No gain moves it (Unity, Match, Output, Mix). Never the Delta

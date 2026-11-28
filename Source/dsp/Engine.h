@@ -360,6 +360,7 @@ public:
 
     // Loudness (BS.1770) for the readouts: Post or Pre (below), never the Delta signal.
     float getMomentaryLufs() const  { return normalised (loudness.getMomentary()); }
+    float getShortTermLufs() const  { return normalised (loudness.getShortTerm()); }
     float getIntegratedLufs() const { return normalised (loudness.getIntegrated()); }
     // Any thread: both resets happen on the audio thread at the start of the next block.
     void resetLoudness() { loudness.reset(); prePeakReset.store (true); }
