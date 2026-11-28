@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- Every Clipper user manual: the source of "Every Clipper Manual.pdf" (installed inside the plugin, opened from
+     the menu). Keep it in step with README.md. To make the PDF: open this file in Safari, File > Export as PDF; or
+     google-chrome --headless --no-pdf-header-footer --print-to-pdf="Every Clipper Manual.pdf" manual.html
+     panel.jpg: an editor snapshot from tests/plugin_test (ui_8.png, Morph). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Every Clipper — User Manual</title>
+<style>
+  @font-face { font-family: "Fira Sans"; font-weight: 700; src: url("../../design/fonts/FiraSans-Bold.ttf"); }
+  @font-face { font-family: "Fira Sans"; font-weight: 600; src: url("../../design/fonts/FiraSans-SemiBold.ttf"); }
+  @page { size: A4; margin: 16mm 17mm 15mm; }
+  body { font: 9.6pt/1.42 "Helvetica Neue", Helvetica, Inter, Arial, sans-serif; color: #222; margin: 0; }
+  h1, h2, h3, .brand, th { font-family: "Fira Sans", "Helvetica Neue", Arial, sans-serif; }
+  h1 { font-size: 24pt; font-weight: 700; letter-spacing: 0.12em; margin: 0; }
+  .brand { font-weight: 600; font-size: 8.5pt; letter-spacing: 0.2em; color: #777; margin: 2pt 0 10pt; }
+  h2 { font-size: 12.5pt; font-weight: 700; margin: 14pt 0 4pt; padding-bottom: 2pt; border-bottom: 1.2pt solid #222;
+       break-after: avoid; }
+  p { margin: 0 0 5pt; }
+  .lead { font-size: 10.5pt; }
+  .panel { position: relative; margin: 6pt 0 4pt; }
+  .panel img { width: 100%; display: block; border-radius: 3pt; }
+  .n { position: absolute; width: 13pt; height: 13pt; margin: -6.5pt 0 0 -6.5pt; border-radius: 50%; background: #e8452c;
+       color: #fff; font: 700 7.5pt/13pt "Fira Sans", Arial, sans-serif; text-align: center; box-shadow: 0 0 0 1pt #fff; }
+  ol.legend { columns: 2; column-gap: 16pt; margin: 6pt 0 0; padding-left: 15pt; }
+  ol.legend li { break-inside: avoid; margin-bottom: 2.5pt; }
+  ol.legend li::marker { font-weight: 700; color: #e8452c; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 6pt; font-size: 9pt; }
+  th { text-align: left; font-weight: 600; font-size: 8pt; letter-spacing: 0.06em; text-transform: uppercase; color: #555;
+       border-bottom: 0.8pt solid #222; padding: 3pt 5pt 3pt 0; }
+  td { vertical-align: top; padding: 3pt 5pt 3pt 0; border-bottom: 0.4pt solid #ccc; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  ul { margin: 0 0 5pt; padding-left: 14pt; }
+  li { margin-bottom: 2pt; }
+  b { font-weight: 700; }
+  kbd { font: 600 8.5pt "Fira Sans", Arial, sans-serif; border: 0.6pt solid #999; border-radius: 2pt; padding: 0 3pt; }
+  .page-break { break-before: page; }
+  .foot { margin-top: 14pt; font-size: 8pt; color: #777; }
+</style>
+</head>
+<body>
+
+<h1>EVERY CLIPPER</h1>
+<div class="brand">ANOTR FUCKN PLUGN · USER MANUAL · VERSION 1.0</div>
+
+<p class="lead">One clipper, nine ways to clip. Every mode sits behind the same Drive knob and the same 0 dBFS ceiling,
+so you can switch between them and compare what each one does to your sound, not how loud it is.</p>
+
+<div class="panel">
+  <img src="panel.jpg" alt="The Every Clipper panel">
+  <!-- markers: left / top in % of the 780 x 308 panel -->
+  <span class="n" style="left:88.0%;top:3.2%">1</span>
+  <span class="n" style="left:99.0%;top:3.2%">2</span>
+  <span class="n" style="left:79.5%;top:2.0%">3</span>
+  <span class="n" style="left:4.4%;top:21.5%">4</span>
+  <span class="n" style="left:80.9%;top:17.5%">5</span>
+  <span class="n" style="left:4.6%;top:47.5%">6</span>
+  <span class="n" style="left:27.5%;top:84.5%">7</span>
+  <span class="n" style="left:42.4%;top:84.5%">8</span>
+  <span class="n" style="left:57.3%;top:84.5%">9</span>
+  <span class="n" style="left:72.1%;top:84.5%">10</span>
+  <span class="n" style="left:32.5%;top:42%">11</span>
+  <span class="n" style="left:79.6%;top:42%">12</span>
+  <span class="n" style="left:44.6%;top:50%">13</span>
+  <span class="n" style="left:98.6%;top:44%">14</span>
+  <span class="n" style="left:98.6%;top:77%">15</span>
+</div>
+
+<ol class="legend">
+  <li><b>Power lamp</b>: click to turn the plugin on or off.</li>
+  <li><b>Menu</b>: Oversampling, Stereo link, Loudness, User Manual, About.</li>
+  <li><b>Delta</b>: hear only what the clipper changes.</li>
+  <li><b>VU</b>: the input level times Drive.</li>
+  <li><b>Mode</b> screens: ‹ › step through the modes; click the name for the list.</li>
+  <li><b>Display</b>: the transfer curve (input across, output up, dashed lines at 0 dBFS). DYN = dynamic mode.</li>
+  <li><b>Drive</b> (0 to +24 dB): how hard you hit the 0 dBFS ceiling.</li>
+  <li><b>Character</b>: one extra control per mode; its name changes with the mode.</li>
+  <li><b>Mix</b>: clipped / dry blend (the dry signal is time-aligned).</li>
+  <li><b>Output</b>: −24 to +24 dB, 0.01 dB steps.</li>
+  <li><b>Unity</b> (auto gain): divides the output by Drive, to compare clipping at equal level.</li>
+  <li><b>Match</b>: sets Output so the output is as loud as the input.</li>
+  <li><b>Padlocks</b>: a locked control keeps its value when you change mode.</li>
+  <li><b>Readouts</b>: CLIP, INT and MOM (see Meters).</li>
+  <li><b>TRUE PEAK</b>: final stage: the output never goes over 0 dBTP.</li>
+</ol>
+
+<h2>Knobs and window</h2>
+<ul>
+  <li>Drag up / down. Hold <kbd>Shift</kbd> for 20 times finer moves. <kbd>Option</kbd>-click resets to the default.</li>
+  <li>Hover a knob to read its value under it; double-click the value to type a new one.</li>
+  <li>Resize the window from its bottom-right corner (75 % to 200 %). The size is saved with the project.</li>
+</ul>
+
+<h2 class="page-break">Modes</h2>
+<table>
+  <tr><th>Mode</th><th>Character</th><th>Sound</th></tr>
+  <tr><td>Converter</td><td>Front end</td><td>An A/D converter driven over 0 dBFS: hard, digital. Front end adds analog softness before it.</td></tr>
+  <tr><td>Hard K</td><td>Soft</td><td>The industry-standard hard clip at 0 %; the corner rounds off as you turn Soft up (100 % = tanh).</td></tr>
+  <tr><td>Soft</td><td>Curve</td><td>Classic smooth saturation: cubic (0 %), tanh (50 %), arctan (100 %).</td></tr>
+  <tr><td>Low end</td><td>Frequency</td><td>The lows clip first (30 to 250 Hz); highs stay cleaner.</td></tr>
+  <tr><td>Asymmetric 73</td><td>Asymmetry</td><td>Lower ceiling on the negative side: even harmonics, warmer.</td></tr>
+  <tr><td>Full Massage</td><td>Release</td><td>Not exactly a clipper, more a kind of lookahead compression: very few harmonics, a clean low end, and it can pump.</td></tr>
+  <tr><td>Foldback</td><td>Bias</td><td>Peaks fold back down instead of flattening: aggressive, synthetic.</td></tr>
+  <tr><td>Sine fold</td><td>Bias</td><td>A rounded fold; gentler than Foldback.</td></tr>
+  <tr><td>Morph</td><td>Morph</td><td>Blends from a pure hard clip to the mode chosen in Mode B.</td></tr>
+</table>
+<p><b>Each mode remembers its own settings while the plugin is open: unlocked controls return to the values last used
+in that mode. Lock a control (its padlock) to keep it as it is across modes.</b></p>
+
+<h2>Getting the level right</h2>
+<ul>
+  <li><b>Compare modes fairly</b>: turn <b>Unity</b> on. The output then follows the input level whatever Drive does,
+      so you judge the clipping, not the loudness.</li>
+  <li><b>Match</b>: with Unity off, play the music and click Match. It listens for 3 seconds (silence is ignored;
+      the display rolls the input meanwhile), then sets Output so the output is as loud as the input, and opens
+      Output's padlock. Click again to cancel.</li>
+  <li><b>Delta</b>: listen to what is removed or added by the clipping, at the output level. Useful to set Drive
+      just before the distortion becomes audible.</li>
+  <li><b>TRUE PEAK</b>: the very last stage, after Mix and Output. Turn it on when the output must stay under 0 dBTP
+      (inter-sample peaks included), for example before an encoder.</li>
+</ul>
+
+<h2>Meters</h2>
+<ul>
+  <li><b>VU</b>: input level × Drive, per channel, 1 dB per LED. The last LED (red) is 0 dBFS.</li>
+  <li><b>CLIP</b>: the most clipping since the last reset, in dB. Click to reset.</li>
+  <li><b>INT</b>: integrated loudness (EBU R128, LUFS). Restarts when playback starts; click to restart.</li>
+  <li><b>MOM</b>: momentary loudness (400 ms).</li>
+  <li>INT and MOM measure all the time, at one of two points (menu › Loudness):
+    <b>Post</b> (default) is the output, at the very end of the chain; <b>Pre</b> is the clipper's output
+    (before Mix), as if normalised to 0 dBFS. In Pre, "PRE" shows under INT and MOM.</li>
+</ul>
+
+<h2>Menu</h2>
+<ul>
+  <li><b>Oversampling</b>: Off, 2x, 4x (default), 8x, 16x. More oversampling means less aliasing and more CPU.
+      Converter and Hard K always run at 8x or more.</li>
+  <li><b>Stereo link</b>: 0 % (default): each channel is clipped on its own. 100 %: the louder channel sets the gain
+      of both, which keeps the stereo image steady.</li>
+  <li><b>Loudness</b>: Post (the output) or Pre (the clipper's output, normalised): what INT and MOM measure. See Meters.</li>
+  <li><b>Check for updates automatically</b> (on by default): once a day, the plugin looks for a newer version.
+      When there is one, an amber dot shows on the menu; the menu and About then offer to download the installer.</li>
+  <li><b>User Manual</b> opens this document; <b>About</b> shows the version.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+  <li>Latency: 375 samples at 44.1 kHz (about 8.5 ms), the same in every mode and setting. Your host compensates it.</li>
+  <li>With oversampling, the filters can let sample peaks go slightly over 0 dBFS under heavy drive. TRUE PEAK prevents it.</li>
+  <li>Automation: Drive, Character, Mix, Output, Mode B, Oversampling and Bypass can be automated. Mode, Unity,
+      Delta, TRUE PEAK, Stereo link and Loudness cannot (they are saved with the project).</li>
+  <li>Formats: Audio Unit and VST3, macOS, Apple Silicon and Intel.</li>
+</ul>
+
+<h2>Install and uninstall</h2>
+<ul>
+  <li>Run the installer and choose the formats you want (Audio Unit, VST3).</li>
+  <li>To remove it, open <b>Every Clipper Uninstaller</b> in Applications › Anotr Fuckn Plugn.</li>
+</ul>
+
+<p class="foot">Every Clipper is free software, licensed under the GNU General Public License version 3 or later.
+It comes with no warranty. Licences of the components it uses are installed in
+/Library/Application Support/Every Clipper/Licenses.<br>© 2026 Anotr Fuckn Plugn</p>
+
+</body>
+</html>

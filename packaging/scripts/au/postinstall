@@ -1,0 +1,16 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Anotr Fuckn Plugn
+#
+# Audio Unit package, runs as root after the files are copied.
+# 1. Removes a copy built by build_mac.sh from the user's own Plug-Ins folder (the DAW would
+#    otherwise see the plugin twice).
+# 2. Makes macOS rescan Audio Units, so DAWs see the new version.
+user="$(stat -f %Su /dev/console 2>/dev/null || true)"
+if [[ -n "$user" && "$user" != "root" && "$user" != "loginwindow" ]]; then
+    home="$(dscl . -read "/Users/$user" NFSHomeDirectory 2>/dev/null | sed 's/^NFSHomeDirectory: //')"
+    [[ -n "$home" && -e "$home/Library/Audio/Plug-Ins/Components/Every Clipper.component" ]] && \
+        rm -rf "$home/Library/Audio/Plug-Ins/Components/Every Clipper.component"
+fi
+killall -9 AudioComponentRegistrar >/dev/null 2>&1 || true
+exit 0

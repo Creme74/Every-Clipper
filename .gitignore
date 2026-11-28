@@ -1,0 +1,6 @@
+build/
+build-mac/
+_to_delete/
+*.wav
+__pycache__/
+.DS_Store

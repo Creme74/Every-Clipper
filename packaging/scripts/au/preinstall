@@ -1,0 +1,8 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Anotr Fuckn Plugn
+#
+# Audio Unit package, runs as root before the files are copied: removes the previous version,
+# so that no stale file stays inside the bundle.
+rm -rf "/Library/Audio/Plug-Ins/Components/Every Clipper.component"
+exit 0

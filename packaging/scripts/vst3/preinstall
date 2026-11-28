@@ -1,0 +1,7 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Anotr Fuckn Plugn
+#
+# VST3 package, runs as root before the files are copied: removes the previous version.
+rm -rf "/Library/Audio/Plug-Ins/VST3/Every Clipper.vst3"
+exit 0

@@ -1,0 +1,139 @@
+{
+  "comment": "Every Clipper GUI layout, validated 2026-11-27 (layout board + mockup v14; lamp, Match, readouts and TRUE PEAK key moved 2026-11-27 late). Design grid 780 x 308 px; the window scales at this ratio. Rects are [x, y, w, h]; points are [x, y]. Keys and knobs: the rect / centre is the control itself, names are placed next to it.",
+  "window": [
+    780,
+    308
+  ],
+  "margin": 26,
+  "lamp": {
+    "centre": [
+      706,
+      27
+    ],
+    "diameter": 34,
+    "image_scale": "bezel = 2.6 of the 3.4 render units"
+  },
+  "title": {
+    "text": "EVERY CLIPPER",
+    "x": 26,
+    "baseline": 34,
+    "size": 17,
+    "tracking": 3.2
+  },
+  "menu": {
+    "rect": [
+      731,
+      14,
+      26,
+      26
+    ],
+    "bars": "3 x [734..754], y 20 / 26 / 32"
+  },
+  "delta_key": {
+    "centre": [
+      653,
+      27
+    ],
+    "name": "left, right edge 632 (as MODE, MODE B)"
+  },
+  "vu": [
+    26,
+    52,
+    554,
+    66
+  ],
+  "mode_screen": {
+    "rect": [
+      640,
+      54,
+      114,
+      26
+    ],
+    "name": "MODE, right edge 632"
+  },
+  "mode_b_screen": {
+    "rect": [
+      640,
+      90,
+      114,
+      26
+    ],
+    "name": "MODE B, right edge 632"
+  },
+  "display": {
+    "bezel": [
+      26,
+      144,
+      160,
+      138
+    ],
+    "screen": [
+      40,
+      157,
+      132,
+      112
+    ]
+  },
+  "knobs": {
+    "centre_y": 207,
+    "centres_x": [
+      257,
+      373,
+      489,
+      605
+    ],
+    "params": [
+      "drive",
+      "character",
+      "mix",
+      "output"
+    ],
+    "skirt_diameter": 62,
+    "dot_ring_radius": 41,
+    "dots": 25,
+    "name_baseline": 261
+  },
+  "unity_key": {
+    "centre": [
+      305,
+      155
+    ],
+    "name": "left, right edge 284"
+  },
+  "match_key": {
+    "centre": [
+      653,
+      155
+    ],
+    "name": "left, right edge 632 (as MODE, MODE B, DELTA)"
+  },
+  "key_size": 26,
+  "readouts": {
+    "size": [
+      70,
+      22
+    ],
+    "clip": [
+      684,
+      144
+    ],
+    "integrated": [
+      684,
+      173
+    ],
+    "momentary": [
+      684,
+      202
+    ]
+  },
+  "screws": "in the faceplate render: corners and middle of the top / bottom edges, 12 px from the edges",
+  "true_peak_key": {
+    "rect": [
+      684,
+      231,
+      70,
+      22
+    ],
+    "legend": "TRUE PEAK, backlit amber when on"
+  }
+}

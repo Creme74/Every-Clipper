@@ -1,0 +1,8 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Anotr Fuckn Plugn
+#
+# Uninstaller + licences package, runs as root before the files are copied: removes the previous
+# ones. The other Anotr Fuckn Plugn uninstallers in "/Applications/Anotr Fuckn Plugn" are left alone.
+rm -rf "/Applications/Anotr Fuckn Plugn/Every Clipper Uninstaller.app" "/Library/Application Support/Every Clipper"
+exit 0

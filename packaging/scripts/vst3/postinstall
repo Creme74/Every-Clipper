@@ -1,0 +1,13 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Anotr Fuckn Plugn
+#
+# VST3 package, runs as root after the files are copied: removes a copy in the user's own
+# Plug-Ins folder (the DAW would see the plugin twice).
+user="$(stat -f %Su /dev/console 2>/dev/null || true)"
+if [[ -n "$user" && "$user" != "root" && "$user" != "loginwindow" ]]; then
+    home="$(dscl . -read "/Users/$user" NFSHomeDirectory 2>/dev/null | sed 's/^NFSHomeDirectory: //')"
+    [[ -n "$home" && -e "$home/Library/Audio/Plug-Ins/VST3/Every Clipper.vst3" ]] && \
+        rm -rf "$home/Library/Audio/Plug-Ins/VST3/Every Clipper.vst3"
+fi
+exit 0
